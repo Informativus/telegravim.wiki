@@ -1,5 +1,3 @@
-[Главная](https://github.com/Informativus/telegravim/wiki/Home) · [Управление](https://github.com/Informativus/telegravim/wiki/Vim-Keymap) · [UI и JSON](https://github.com/Informativus/telegravim/wiki/Vim-Configuration) · [Все параметры](https://github.com/Informativus/telegravim/wiki/Vim-Settings-Reference)
-
 # Ветки, pull request и релизы Telegravim
 
 Основной репозиторий: <https://github.com/Informativus/telegravim>.
@@ -40,11 +38,16 @@ diff и ссылок; для поведения приложения нужны 
 Объединяйте PR через GitHub с merge commit. После объединения рабочую ветку можно
 удалить; `main` и `develop` остаются постоянными.
 
-По состоянию на настройку этой схемы GitHub Actions отключены. PR и его
-объединение сами по себе не запускают сборку, не создают DMG и не публикуют релиз.
-Обязательные CI checks не настроены: результаты проверки записываются в PR.
-Унаследованные workflow upstream нужно адаптировать до включения Actions,
-включая старый `dev-to-master` updater и публикацию официальных пакетов Telegram.
+Проверки PR и порядок их первоначального включения описаны в
+[PR security checks](https://github.com/Informativus/telegravim/blob/main/docs/pr-security.md). После включения они проверяют безопасность,
+публикуют результаты и требуют отдельного подтверждения владельца для
+сетевых изменений вне проверенного Telegram upstream и для неоднозначных
+изменений исполняемого кода. Старые workflow upstream перенесены в
+`.github/upstream-workflows/` и автоматически не запускаются.
+
+Наличие workflow в Git не включает Actions и обязательные проверки само по себе:
+настройки репозитория нужно применить по инструкции. PR и его объединение не
+создают DMG и не публикуют релиз.
 
 ## Бета-версии
 
@@ -120,6 +123,11 @@ gh pr create --repo Informativus/telegravim --base develop
 | `backup` | `<checkout>/.local/backups/repository.git` | Локальная резервная копия |
 
 Локальные `main` и `develop` отслеживают одноимённые ветки `origin`.
+Дополнительные рабочие деревья создавайте внутри основного checkout в
+`.local/worktrees/`, копию Wiki и черновики храните в `.local/wiki/`, резервные
+копии — в `.local/backups/`. Каталог `.local/` исключён из Git. Не создавайте
+для этих данных соседние папки в `Projects/`.
+
 Резервная копия обновляется вручную и не заменяет PR. После получения актуальных
 веток GitHub её можно обновить командой `git push backup main develop`.
 В новом клоне `origin` уже указывает на GitHub; `upstream` добавляется отдельно.
