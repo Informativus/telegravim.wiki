@@ -1,0 +1,52 @@
+[Главная](https://github.com/Informativus/telegravim/wiki/Home) · [Управление](https://github.com/Informativus/telegravim/wiki/Vim-Keymap) · [UI и JSON](https://github.com/Informativus/telegravim/wiki/Vim-Configuration) · [Все параметры](https://github.com/Informativus/telegravim/wiki/Vim-Settings-Reference)
+
+# Стандартный JSON-конфиг
+
+Полный набор значений по умолчанию для всех 37 параметров. Применение этого
+документа заменит значения всех перечисленных параметров; перед заменой
+сохраните свои настройки. Для изменения одного параметра достаточно JSON
+с одним ключом. `{}` ничего не сбрасывает.
+
+```json
+{
+    "vim-keymap": true,
+    "vim-keymap-compose-cursor-blink": 0,
+    "vim-keymap-compose-cursor-height": 100,
+    "vim-keymap-compose-cursor-style": "block",
+    "vim-keymap-compose-cursor-width": 5,
+    "vim-keymap-escape-closes-composer": true,
+    "vim-keymap-hint-alphabet": "russian",
+    "vim-keymap-hint-size": 13,
+    "vim-keymap-hold-scroll-speed": 3200,
+    "vim-keymap-key-call": "Ctrl+T, Ctrl+е",
+    "vim-keymap-key-cancel-edit": "",
+    "vim-keymap-key-cancel-reply": "Esc",
+    "vim-keymap-key-chat-preview": "Ctrl+V, Ctrl+м",
+    "vim-keymap-key-copy-message": "y, н",
+    "vim-keymap-key-delete-message": "d, в",
+    "vim-keymap-key-edit-message": "e, у",
+    "vim-keymap-key-emoji-panel": "",
+    "vim-keymap-key-focus-chat": "Ctrl+H, Ctrl+р",
+    "vim-keymap-key-focus-emoji": "Ctrl+L, Ctrl+д",
+    "vim-keymap-key-focus-hints": "f, а",
+    "vim-keymap-key-global-search": "Ctrl+F, Ctrl+а, Cmd+Shift+F, Cmd+Shift+а, Ctrl+Shift+F, Ctrl+Shift+а",
+    "vim-keymap-key-help": "?",
+    "vim-keymap-key-jump-bottom": "Ctrl+G, Ctrl+п",
+    "vim-keymap-key-next-chat": "Ctrl+J, Ctrl+о",
+    "vim-keymap-key-next-folder": "Tab",
+    "vim-keymap-key-open-chat-hints": "o, щ",
+    "vim-keymap-key-previous-chat": "Ctrl+K, Ctrl+л",
+    "vim-keymap-key-previous-folder": "Shift+Tab",
+    "vim-keymap-key-redo": "Ctrl+R, Ctrl+к",
+    "vim-keymap-key-reply-to-message": "r, к",
+    "vim-keymap-key-scroll-down": "j, о",
+    "vim-keymap-key-scroll-up": "k, л",
+    "vim-keymap-key-search": "/",
+    "vim-keymap-key-select-message-text": "Ctrl+Shift+V, Ctrl+Shift+м",
+    "vim-keymap-key-toggle-mode": "Esc",
+    "vim-keymap-key-undo": "u, г",
+    "vim-keymap-scroll-step": 180
+}
+```
+
+[Справочник ключей](https://github.com/Informativus/telegravim/wiki/Vim-Settings-Reference) · [JSON Schema в репозитории](https://github.com/Informativus/telegravim/blob/main/docs/vim-keymap.schema.json)
